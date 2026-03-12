@@ -1,0 +1,150 @@
+@{
+    ViewData["Title"] = "Dashboard Analytics";
+}
+
+<h1 class="mb-4">📊 Dashboard Analytics</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3>Nombre de Jeux par Studio (Bar Chart)</h3>
+            </div>
+            <div class="card-body">
+                <canvas id="gamesPerStudioChart" style="max-height: 400px;"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3>Répartition par Studio (Pie Chart)</h3>
+            </div>
+            <div class="card-body">
+                <canvas id="gamesPerStudioPieChart" style="max-height: 400px;"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Fetch data from the API endpoint
+            $.ajax({
+                url: '@Url.Action("GetGamesPerStudio", "Dashboard")',
+                type: 'GET',
+                success: function (data) {
+                    // Prepare data for Chart.js
+                    const labels = data.map(item => item.studio);
+                    const values = data.map(item => item.nombreJeux);
+
+                    // Create bar chart
+                    const ctx = document.getElementById('gamesPerStudioChart').getContext('2d');
+                    new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: labels,
+                            datasets: [{
+                                label: 'Nombre de Jeux',
+                                data: values,
+                                backgroundColor: [
+                                    'rgba(0, 255, 0, 0.6)',
+                                    'rgba(255, 0, 255, 0.6)',
+                                    'rgba(0, 255, 255, 0.6)',
+                                    'rgba(255, 255, 0, 0.6)',
+                                    'rgba(255, 165, 0, 0.6)',
+                                    'rgba(255, 192, 203, 0.6)',
+                                    'rgba(128, 0, 128, 0.6)',
+                                    'rgba(0, 128, 128, 0.6)'
+                                ],
+                                borderColor: [
+                                    'rgba(0, 255, 0, 1)',
+                                    'rgba(255, 0, 255, 1)',
+                                    'rgba(0, 255, 255, 1)',
+                                    'rgba(255, 255, 0, 1)',
+                                    'rgba(255, 165, 0, 1)',
+                                    'rgba(255, 192, 203, 1)',
+                                    'rgba(128, 0, 128, 1)',
+                                    'rgba(0, 128, 128, 1)'
+                                ],
+                                borderWidth: 2
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: true,
+                            plugins: {
+                                legend: {
+                                    display: false
+                                },
+                                title: {
+                                    display: true,
+                                    text: 'Répartition des Jeux par Studio',
+                                    font: {
+                                        size: 18
+                                    }
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    ticks: {
+                                        stepSize: 1
+                                    }
+                                }
+                            }
+                        }
+                    });
+
+                    // Also create a pie chart
+                    const pieCtx = document.getElementById('gamesPerStudioPieChart').getContext('2d');
+                    
+                    new Chart(pieCtx, {
+                        type: 'pie',
+                        data: {
+                            labels: labels,
+                            datasets: [{
+                                data: values,
+                                backgroundColor: [
+                                    'rgba(0, 255, 0, 0.6)',
+                                    'rgba(255, 0, 255, 0.6)',
+                                    'rgba(0, 255, 255, 0.6)',
+                                    'rgba(255, 255, 0, 0.6)',
+                                    'rgba(255, 165, 0, 0.6)',
+                                    'rgba(255, 192, 203, 0.6)',
+                                    'rgba(128, 0, 128, 0.6)',
+                                    'rgba(0, 128, 128, 0.6)'
+                                ],
+                                borderColor: '#fff',
+                                borderWidth: 2
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: true,
+                            plugins: {
+                                title: {
+                                    display: true,
+                                    text: 'Répartition en Pourcentage',
+                                    font: {
+                                        size: 18
+                                    }
+                                },
+                                legend: {
+                                    position: 'right'
+                                }
+                            }
+                        }
+                    });
+                },
+                error: function (error) {
+                    console.error('Error fetching data:', error);
+                    $('#gamesPerStudioChart').parent().html('<p class="text-danger">Erreur lors du chargement des données.</p>');
+                }
+            });
+        });
+    </script>
+}
+

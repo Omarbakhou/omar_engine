@@ -1,0 +1,130 @@
+﻿@model omar_engine.ViewModels.JeuFilterViewModel
+
+@{
+    ViewData["Title"] = "Games";
+}
+
+<h1>Games</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+
+<!-- Filter Form -->
+<div class="card mb-4">
+    <div class="card-header">
+        <h5>Filter Games</h5>
+    </div>
+    <div class="card-body">
+        <form asp-action="Index" method="get" class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label">Search</label>
+                <input type="text" name="searchTerm" class="form-control" value="@Model.SearchTerm" placeholder="Title, Genre, Studio..." />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Genre</label>
+                <select name="genre" class="form-select">
+                    <option value="">All Genres</option>
+                    @foreach (var genre in ViewBag.Genres as List<string> ?? new List<string>())
+                    {
+                        <option value="@genre" selected="@(Model.Genre == genre)">@genre</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Studio</label>
+                <select name="studioId" class="form-select">
+                    <option value="">All Studios</option>
+                    @foreach (var studio in Model.Studios)
+                    {
+                        <option value="@studio.Id" selected="@(Model.StudioId == studio.Id)">@studio.Nom</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Min Metacritic</label>
+                <input type="number" name="minMetacritic" class="form-control" value="@Model.MinMetacritic" min="0" max="100" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Max Metacritic</label>
+                <input type="number" name="maxMetacritic" class="form-control" value="@Model.MaxMetacritic" min="0" max="100" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Date From</label>
+                <input type="date" name="dateFrom" class="form-control" value="@(Model.DateFrom?.ToString("yyyy-MM-dd"))" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Date To</label>
+                <input type="date" name="dateTo" class="form-control" value="@(Model.DateTo?.ToString("yyyy-MM-dd"))" />
+            </div>
+            <div class="col-md-12">
+                <button type="submit" class="btn btn-primary">Apply Filters</button>
+                <a asp-action="Index" class="btn btn-secondary">Clear</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Results -->
+<div class="mb-2">
+    <strong>Found @Model.Jeux.Count game(s)</strong>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>
+                Title
+            </th>
+            <th>
+                Genre
+            </th>
+            <th>
+                Metacritic Score
+            </th>
+            <th>
+                Release Date
+            </th>
+            <th>
+                Studio
+            </th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Jeux.Any())
+        {
+            @foreach (var item in Model.Jeux)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Titre)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Genre)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NoteMetacritic)
+                    </td>
+                    <td>
+                        @item.DateSortie.ToString("yyyy-MM-dd")
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Studio.Nom)
+                    </td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-primary">Edit</a>
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Details</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="6" class="text-center text-muted">No games found matching the filters.</td>
+            </tr>
+        }
+    </tbody>
+</table>

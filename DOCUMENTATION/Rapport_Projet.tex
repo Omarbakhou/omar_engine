@@ -1,0 +1,267 @@
+\documentclass[a4paper,12pt]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{color}
+\usepackage{geometry}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage{enumitem}
+
+% Configuration de la page
+\geometry{hmargin=2.5cm,vmargin=2.5cm}
+
+% Configuration des hyperliens
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=magenta,      
+    urlcolor=blue,
+    pdftitle={Rapport de Projet - Omar Engine},
+    pdfpagemode=FullScreen,
+}
+
+% Configuration des listings de code
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+
+\lstset{
+  language=C++,
+  aboveskip=3mm,
+  belowskip=3mm,
+  showstringspaces=false,
+  columns=flexible,
+  basicstyle={\small\ttfamily},
+  numbers=none,
+  numberstyle=\tiny\color{gray},
+  keywordstyle=\color{blue},
+  commentstyle=\color{dkgreen},
+  stringstyle=\color{mauve},
+  breaklines=true,
+  breakatwhitespace=true,
+  tabsize=3
+}
+
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries}{}{0pt}{\Huge}
+
+\begin{document}
+
+% Page de titre
+\begin{titlepage}
+    \begin{center}
+        \vspace*{1cm}
+        
+        \Huge
+        \textbf{Rapport de Projet}
+        
+        \vspace{0.5cm}
+        \LARGE
+        Omar Engine - Système de Gestion de Jeux Vidéo
+        
+        \vspace{1.5cm}
+        
+        \textbf{Omar Engine}
+        
+        \vfill
+        
+        \Large
+        Réalisé avec ASP.NET Core MVC 8.0
+        
+        \vspace{0.8cm}
+        
+        \includegraphics[width=0.4\textwidth]{example-image-a} % Placeholder pour un logo si disponible
+        
+        \vspace{1.5cm}
+             
+        \today
+        
+    \end{center}
+\end{titlepage}
+
+% Table des matières
+\tableofcontents
+\newpage
+
+\chapter{Introduction}
+
+\section{Présentation du Projet}
+\textbf{Omar Engine} est un système complet de gestion de jeux vidéo développé avec le framework ASP.NET Core MVC 8.0. Cette application web a pour objectif de fournir une solution robuste pour la gestion des studios de développement, des bibliothèques de jeux vidéo, des profils de joueurs, ainsi que des associations entre les joueurs et les jeux qu'ils possèdent.
+
+Le projet met l'accent sur une architecture logicielle propre, une sécurité renforcée via un système d'authentification moderne, et une interface utilisateur intuitive et réactive.
+
+\section{Objectifs}
+Les principaux objectifs de ce projet sont :
+\begin{itemize}
+    \item Fournir une interface centralisée pour gérer les données relatives à l'écosystème du jeu vidéo.
+    \item Permettre la gestion des relations complexes entre les entités (ex: un joueur possède plusieurs jeux).
+    \item Offrir des outils d'analyse visuelle via un tableau de bord interactif.
+    \item Assurer la sécurité des données et des accès utilisateurs.
+    \item Mettre en œuvre les bonnes pratiques de développement web moderne (MVC, Injection de Dépendances, Entity Framework Core).
+\end{itemize}
+
+\chapter{Architecture Technique}
+
+\section{Stack Technologique}
+Le projet repose sur une stack technologique moderne et performante :
+
+\subsection{Backend}
+\begin{itemize}
+    \item \textbf{Framework} : ASP.NET Core MVC 8.0
+    \item \textbf{Langage} : C\# (.NET 8.0)
+    \item \textbf{ORM} : Entity Framework Core 8.0 pour l'accès aux données.
+    \item \textbf{Base de données} : SQLite (\texttt{BaseGaming.db}), choisie pour sa portabilité et sa facilité de déploiement.
+    \item \textbf{Authentification} : ASP.NET Core Identity pour la gestion sécurisée des utilisateurs.
+\end{itemize}
+
+\subsection{Frontend}
+\begin{itemize}
+    \item \textbf{UI Framework} : Bootstrap 5 pour un design responsive et moderne.
+    \item \textbf{Moteur de Vue} : Razor Pages (.cshtml).
+    \item \textbf{JavaScript} : 
+    \begin{itemize}
+        \item jQuery 3.x pour la manipulation du DOM et AJAX.
+        \item Chart.js 4.4.0 pour les graphiques du tableau de bord.
+        \item jQuery Validation pour la validation des formulaires côté client.
+    \end{itemize}
+\end{itemize}
+
+\section{Structure du Projet}
+L'architecture de fichiers suit strictement les conventions ASP.NET Core MVC, garantissant une séparation claire des responsabilités :
+
+\begin{verbatim}
+omar-engine/
+├── Controllers/      # Logique de gestion des requêtes (ex: JeuxController.cs)
+├── Data/             # Contexte de base de données et Seeder
+├── Models/           # Classes entités (ex: Jeu.cs, Studio.cs)
+├── ViewModels/       # Modèles pour les vues (ex: JeuFormViewModel.cs)
+├── Views/            # Pages Razor (.cshtml)
+│   ├── Account/      # Vues d'authentification
+│   ├── Dashboard/    # Vue du tableau de bord
+│   ├── Jeux/         # Vues de gestion des jeux
+│   └── Shared/       # Layouts et partials
+├── wwwroot/          # Fichiers statiques (CSS, JS, images)
+├── Program.cs        # Point d'entrée et configuration des services
+└── appsettings.json  # Configuration (chaînes de connexion, etc.)
+\end{verbatim}
+\section{Architecture MVC}
+L'application suit strictement le modèle \textbf{Modèle-Vue-Contrôleur (MVC)} :
+
+\begin{itemize}
+    \item \textbf{Modèles (Models)} : Représentent les entités de la base de données (Studios, Jeux, Joueurs) et contiennent la logique métier ainsi que les règles de validation (Data Annotations).
+    \item \textbf{Vues (Views)} : Responsables de l'affichage des données à l'utilisateur via des pages Razor. Elles utilisent des \textit{ViewModels} pour transférer les données de manière sécurisée et structurée.
+    \item \textbf{Contrôleurs (Controllers)} : Gèrent les requêtes HTTP, orchestrent les intéractions entre les modèles et les vues, et appliquent la logique applicative.
+\end{itemize}
+
+\section{Injection de Dépendances}
+Le projet utilise intensivement l'injection de dépendances pour favoriser la modularité et la testabilité. Le contexte de base de données (\texttt{AppDbContext}) ainsi que les services d'authentification (\texttt{UserManager}, \texttt{SignInManager}) sont injectés dans les contrôleurs via leurs constructeurs.
+
+\chapter{Conception de la Base de Données}
+
+\section{Schéma Relationnel}
+La base de données est structurée autour de plusieurs entités clés reliées entre elles :
+
+\begin{enumerate}
+    \item \textbf{Studios} : Représente les sociétés de développement.
+    \begin{itemize}
+        \item Attributs : Id, Nom, Pays.
+        \item Relation : One-to-Many avec Jeux (un studio développe plusieurs jeux).
+    \end{itemize}
+    
+    \item \textbf{Jeux} : Représente les jeux vidéo.
+    \item Attributs : Id, Titre, Genre, NoteMetacritic, DateSortie, StudioId.
+    \item Relation : Many-to-One avec Studios, Many-to-Many avec Joueurs.
+    
+    \item \textbf{Joueurs} : Représente les utilisateurs/joueurs.
+    \item Attributs : Id, Pseudo, Niveau.
+    \item Relation : Many-to-Many avec Jeux.
+    
+    \item \textbf{JoueurJeux} : Table de jointure pour la relation Many-to-Many.
+    \item Attributs : Id, JoueurId, JeuId, DateAchat.
+    \item Contrainte d'unicité sur la paire (JoueurId, JeuId) pour éviter les doublons.
+\end{enumerate}
+
+En plus de ces entités métiers, le système inclut les tables nécessaires au fonctionnement d'\textbf{ASP.NET Core Identity} (AspNetUsers, AspNetRoles, etc.) pour gérer les comptes utilisateurs.
+
+\section{Diagramme Entité-Association (ERD)}
+Le schéma de base de données assure l'intégrité référentielle, notamment avec la suppression en cascade (la suppression d'un studio supprime ses jeux, la suppression d'un joueur supprime ses associations).
+
+\chapter{Fonctionnalités Clés}
+
+\section{Authentification et Sécurité}
+\begin{itemize}
+    \item \textbf{Inscription et Connexion} : Formulaires sécurisés pour créer un compte et se connecter.
+    \item \textbf{Protection des Routes} : Les contrôleurs (sauf Home et Account) sont décorés avec l'attribut \texttt{[Authorize]}, empêchant l'accès non authentifié.
+    \item \textbf{Politique de Mots de Passe} : Exigence de complexité (majuscules, minuscules, chiffres, longueur min. 6).
+    \item \textbf{Protection contre les attaques} : Utilisation de tokens anti-forgery (CSRF) et hachage des mots de passe.
+\end{itemize}
+
+\section{Gestion CRUD Complète}
+L'application permet la création, la lecture, la mise à jour et la suppression (CRUD) pour toutes les entités principales : Studios, Jeux et Joueurs.
+
+\section{Système de Filtrage Avancé}
+Des fonctionnalités de recherche puissantes sont intégrées :
+\begin{itemize}
+    \item \textbf{Jeux} : Filtres par genre, studio, plage de scores Metacritic, et période de sortie.
+    \item \textbf{Joueurs} : Filtres par niveau et statut de possession de jeux.
+    \item \textbf{Studios} : Filtres par pays.
+    \item \textbf{Recherche textuelle} : Disponible sur toutes les listes pour une recherche rapide.
+\end{itemize}
+
+\section{Tableau de Bord Analytique}
+Un dashboard interactif offre une vue d'ensemble des données :
+\begin{itemize}
+    \item Visualisation de la répartition des jeux par studio.
+    \item Graphiques (Barres et Camemberts) générés dynamiquement avec \textbf{Chart.js} via une API JSON interne.
+    \item API JSON dédiée : \texttt{/Dashboard/GetGamesPerStudio}.
+\end{itemize}
+
+\section{Gestion des Associations Joueur-Jeu}
+Une interface dédiée permet d'ajouter des jeux à la collection d'un joueur, avec suivi automatique de la date d'achat et prévention des doublons.
+
+\chapter{Installation et Démarrage}
+
+\section{Prérequis}
+\begin{itemize}
+    \item .NET 8.0 SDK
+    \item Un IDE compatible (Visual Studio 2022, VS Code, Rider)
+\end{itemize}
+
+\section{Instructions}
+\begin{enumerate}
+    \item Cloner le dépôt du projet.
+    \item Restaurer les dépendances : \texttt{dotnet restore}
+    \item Mettre à jour la base de données : \texttt{dotnet ef database update}
+    \item Lancer l'application : \texttt{dotnet run}
+\end{enumerate}
+
+Au premier démarrage, un \textbf{Seeder} (graineur de base de données) peuple automatiquement la base avec des données de test réalistes (10 studios, 20 jeux, 8 joueurs et un compte démo).
+
+Compte Démo : \texttt{demo@omar-engine.com} / \texttt{Demo123!}
+
+\chapter{Conclusion et Perspectives}
+
+\section{Bilan}
+Le projet \textbf{Omar Engine} démontre la capacité à construire une application web complète, sécurisée et fonctionnelle en utilisant les dernières technologies de l'écosystème .NET. Il répond aux besoins de gestion de données complexes tout en offrant une expérience utilisateur fluide grâce à une interface soignée et des outils d'analyse visuelle.
+
+L'architecture modulaire et l'utilisation des standards de l'industrie (MVC, EF Core, Identity) garantissent que le projet est maintenable et évolutif pour de futurs développements.
+
+\section{Améliorations Futures}
+Plusieurs pistes d'évolution sont envisagées pour enrichir l'application :
+
+\begin{enumerate}
+    \item \textbf{Rôles Utilisateurs} : Distinction entre Administrateurs (gestion complète) et Utilisateurs standards (lecture seule ou gestion limitée).
+    \item \textbf{Système d'Avis} : Permettre aux joueurs de noter et commenter les jeux qu'ils possèdent.
+    \item \textbf{Liste de Souhaits (Wishlist)} : Ajout d'une fonctionnalité pour suivre les jeux désirés.
+    \item \textbf{Recommandations} : Suggestions de jeux basées sur les préférences ou la bibliothèque actuelle du joueur.
+    \item \textbf{Export de Données} : Fonctionnalité d'export CSV/Excel pour les listes de jeux et joueurs.
+    \item \textbf{Upload d'Images} : Ajout de couvertures pour les jeux et d'avatars pour les joueurs.
+    \item \textbf{API RESTful Publique} : Ouverture d'une API pour permettre l'intégration avec d'autres services ou applications mobiles.
+    \item \textbf{Application Mobile} : Développement d'une version mobile (React Native ou Xamarin) connectée au même backend.
+\end{enumerate}
+
+\end{document}

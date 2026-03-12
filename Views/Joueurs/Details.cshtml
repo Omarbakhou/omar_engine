@@ -1,0 +1,102 @@
+﻿@model omar_engine.Models.Joueurs
+
+@{
+    ViewData["Title"] = "Player Details";
+    var availableGames = ViewBag.AvailableGames as List<omar_engine.Models.Jeu> ?? new List<omar_engine.Models.Jeu>();
+}
+
+<h1>Player Details</h1>
+
+<div>
+    <h4>@Model.Pseudo</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Pseudo)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Pseudo)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Niveau)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Niveau)
+        </dd>
+    </dl>
+</div>
+
+<div class="mt-4">
+    <h5>Owned Games (@Model.JoueurJeux.Count)</h5>
+    @if (Model.JoueurJeux.Any())
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Game Title</th>
+                    <th>Genre</th>
+                    <th>Studio</th>
+                    <th>Metacritic Score</th>
+                    <th>Purchase Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var association in Model.JoueurJeux.OrderBy(jj => jj.Jeu.Titre))
+                {
+                    <tr>
+                        <td>@association.Jeu.Titre</td>
+                        <td>@association.Jeu.Genre</td>
+                        <td>@association.Jeu.Studio.Nom</td>
+                        <td>@association.Jeu.NoteMetacritic</td>
+                        <td>@association.DateAchat.ToString("yyyy-MM-dd")</td>
+                        <td>
+                            <form asp-action="RemoveGame" method="post" style="display: inline;">
+                                <input type="hidden" name="joueurId" value="@Model.Id" />
+                                <input type="hidden" name="jeuId" value="@association.JeuId" />
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Remove this game from player?')">Remove</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p class="text-muted">This player doesn't own any games yet.</p>
+    }
+</div>
+
+<div class="mt-4">
+    <h5>Add Game</h5>
+    @if (availableGames.Any())
+    {
+        <form asp-action="AddGame" method="post" class="row g-3">
+            <input type="hidden" name="joueurId" value="@Model.Id" />
+            @Html.AntiForgeryToken()
+            <div class="col-md-6">
+                <select name="jeuId" class="form-select" required>
+                    <option value="">-- Select a game --</option>
+                    @foreach (var game in availableGames)
+                    {
+                        <option value="@game.Id">@game.Titre (@game.Genre) - @game.Studio.Nom</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-6">
+                <button type="submit" class="btn btn-success">Add Game</button>
+            </div>
+        </form>
+    }
+    else
+    {
+        <p class="text-muted">All available games are already owned by this player.</p>
+    }
+</div>
+
+<div class="mt-4">
+    <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary">Edit</a> |
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>

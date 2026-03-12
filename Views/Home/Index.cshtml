@@ -1,0 +1,59 @@
+﻿@{
+    ViewData["Title"] = "Game Center";
+}
+
+<style>
+    body {
+        background-color: #1a1a1a;
+        color: white;
+    }
+
+    .neon-card {
+        background: #2a2a2a;
+        border: 2px solid #00ff00; /* Vert Néon */
+        border-radius: 10px;
+        box-shadow: 0 0 10px #00ff00;
+        transition: transform 0.2s;
+    }
+
+        .neon-card:hover {
+            transform: scale(1.05);
+        }
+
+    .stat-num {
+        font-size: 4rem;
+        font-weight: bold;
+        color: #fff;
+    }
+</style>
+
+<div class="text-center mb-5">
+    <h1 class="display-3" style="color: #00ff00; text-shadow: 2px 2px #000;">🕹️ OMAR-ENGINE</h1>
+    <p class="lead">Dashboard Admin Gaming</p>
+</div>
+
+<div class="row text-center">
+    <div class="col-md-4 mb-4">
+        <div class="p-5 neon-card">
+            <h3>Studios</h3>
+            <div class="stat-num">@ViewBag.NbStudios</div>
+            <a asp-controller="Studios" asp-action="Index" class="btn btn-outline-light mt-3">Gérer</a>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="p-5 neon-card" style="border-color: #ff00ff; box-shadow: 0 0 10px #ff00ff;">
+            <h3>Jeux</h3>
+            <div class="stat-num">@ViewBag.NbJeux</div>
+            <a asp-controller="Jeux" asp-action="Index" class="btn btn-outline-light mt-3">Catalogue</a>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="p-5 neon-card" style="border-color: #00ffff; box-shadow: 0 0 10px #00ffff;">
+            <h3>Gamers</h3>
+            <div class="stat-num">@ViewBag.NbJoueurs</div>
+            <a asp-controller="Joueurs" asp-action="Index" class="btn btn-outline-light mt-3">Community</a>
+        </div>
+    </div>
+</div>

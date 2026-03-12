@@ -1,0 +1,98 @@
+﻿@model omar_engine.ViewModels.JoueurFilterViewModel
+
+@{
+    ViewData["Title"] = "Players";
+}
+
+<h1>Players</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+
+<!-- Filter Form -->
+<div class="card mb-4">
+    <div class="card-header">
+        <h5>Filter Players</h5>
+    </div>
+    <div class="card-body">
+        <form asp-action="Index" method="get" class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label">Search</label>
+                <input type="text" name="searchTerm" class="form-control" value="@Model.SearchTerm" placeholder="Player name..." />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Min Level</label>
+                <input type="number" name="minLevel" class="form-control" value="@Model.MinLevel" min="0" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Max Level</label>
+                <input type="number" name="maxLevel" class="form-control" value="@Model.MaxLevel" min="0" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Has Games</label>
+                <select name="hasGames" class="form-select">
+                    <option value="">All Players</option>
+                    <option value="true" selected="@(Model.HasGames == true)">Has Games</option>
+                    <option value="false" selected="@(Model.HasGames == false)">No Games</option>
+                </select>
+            </div>
+            <div class="col-md-12">
+                <button type="submit" class="btn btn-primary">Apply Filters</button>
+                <a asp-action="Index" class="btn btn-secondary">Clear</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Results -->
+<div class="mb-2">
+    <strong>Found @Model.Joueurs.Count player(s)</strong>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>
+                Pseudo
+            </th>
+            <th>
+                Level
+            </th>
+            <th>
+                Games Owned
+            </th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Joueurs.Any())
+        {
+            @foreach (var item in Model.Joueurs)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Pseudo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Niveau)
+                    </td>
+                    <td>
+                        <span class="badge bg-info">@item.JoueurJeux.Count</span>
+                    </td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-primary">Edit</a>
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Details</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="4" class="text-center text-muted">No players found matching the filters.</td>
+            </tr>
+        }
+    </tbody>
+</table>
